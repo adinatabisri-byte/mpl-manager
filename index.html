@@ -74,6 +74,12 @@ main{padding-bottom:110px}.toast{bottom:calc(92px + env(safe-area-inset-bottom,0
 .conf{position:absolute;top:-20px;width:9px;height:15px;animation:conf 3.2s linear infinite}@keyframes conf{to{transform:translateY(105vh) rotate(720deg)}}
 .angkat{animation:angkat 1.2s ease-in-out infinite alternate}@keyframes angkat{from{transform:translateY(10px)}to{transform:translateY(-4px) scale(1.06)}}
 @media(prefers-reduced-motion:reduce){.conf{display:none}.angkat{animation:none}}
+/* Pilihan tim lebih besar di HP */
+@media (max-width: 600px) {
+  .teams { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .teams button { font-size: 18px; gap: 12px; padding: 12px; }
+  .teams .badge { width: 62%; }
+}
 </style></head><body><main id="app"></main>
 <script>
 // ===== DATA =====
