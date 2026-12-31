@@ -930,4 +930,30 @@ draw();
 <script>
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
+<script>
+(function(){
+const isi = {
+ 'Tab menu': [['Pertandingan','Draft hero, lalu tonton atau langsung lihat hasil.'],['Coach','Rekrut coach. Gajinya dipotong tiap pertandingan.'],['Latihan','Sekali seminggu untuk menaikkan kemampuan tim.'],['Roster','Pemain inti dan cadangan.'],['Transfer','Nego pemain saat jendela transfer dibuka.'],['MDL','Akademi: promosikan atau pinjam pemain muda.'],['Klasemen / Bracket / Peringkat','Posisi tim dan jalannya turnamen.'],['Trofi','Daftar gelar per tim dan region.'],['Kabar','Berita transfer, pensiun, dan lainnya.']],
+ 'Tombol': [['Draft otomatis','Game memilihkan hero untukmu.'],['Latih','Menjalankan satu latihan.'],['Lepas','Membuang pemain cadangan.'],['Promosikan','Menarik pemain MDL ke inti (rating 75+).'],['Pinjam','Meminjam pemain MDL semusim (rating 73+).'],['Tombol melayang','Skip musim/turnamen, atau lanjut ke ajang berikutnya.'],['Hapus simpanan','Mengulang dari awal. Data lama hilang.']],
+ 'Tips': [['Ketuk nama tim','Melihat profil dan roster tim.'],['Ketuk foto atau nama pemain','Melihat profil pemain.']]
+};
+const tanya = document.createElement('button');
+tanya.textContent = '?';
+tanya.setAttribute('aria-label','Panduan');
+tanya.style.cssText = 'position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:15;width:40px;height:40px;margin:0;padding:0;border-radius:50%;border:2px solid #fff;background:#ffcc33;color:#1a0b2e;font-weight:800;font-size:20px';
+const lapis = document.createElement('div');
+lapis.style.cssText = 'position:fixed;inset:0;z-index:40;background:#000d;display:none;place-items:center;padding:16px';
+lapis.innerHTML = '<div role="dialog" aria-modal="true" style="max-width:420px;width:100%;max-height:85vh;overflow:auto;background:#171722;color:#fff;border-radius:14px;padding:18px">'
+ + '<h2 style="margin-top:0">Panduan tombol</h2>'
+ + Object.entries(isi).map(([judul,list]) => '<h3 style="color:#ffcc33">'+judul+'</h3>' + list.map(([a,b]) => '<p style="margin:8px 0"><b>'+a+'</b><br>'+b+'</p>').join('')).join('')
+ + '<button style="width:100%;padding:12px;background:#ffcc33;color:#1a0b2e;font-weight:700">Mengerti</button></div>';
+const buka = () => lapis.style.display = 'grid';
+const tutup = () => { lapis.style.display = 'none'; try{localStorage.setItem('panduan','1')}catch(e){} };
+tanya.onclick = buka;
+lapis.onclick = e => { if(e.target === lapis || e.target.tagName === 'BUTTON') tutup(); };
+document.body.append(tanya, lapis);
+let sudah = false; try{sudah = localStorage.getItem('panduan')}catch(e){}
+if(!sudah) buka();
+})();
+</script>
 </body></html>
