@@ -185,6 +185,29 @@ const COACH=[{n:'Coach Xepher',style:'Tim di MPL S17: Alter Ego',pay:3500,b:3,pr
 {n:'Coach VYN',style:'Coach di MPL ID S17',pay:3000,b:2.5,prio:[2,3,1,4,0]},
 {n:'Coach YnoT',style:'Coach di MPL ID S17',pay:3500,b:3,prio:[1,0,4,2,3]},
 {n:'Coach Khezcute',style:'Coach di MPL ID S17',pay:2000,b:1.5,prio:[3,4,0,1,2]}];
+  COACH.push(
+{n:'Coach Styx',style:'Asisten coach di MPL ID S17',pay:1800,b:1.3,prio:[1,2,0,4,3]},
+{n:'Coach Erpang',style:'Asisten coach di MPL ID S17',pay:1600,b:1.1,prio:[3,1,4,0,2]},
+{n:'Coach Paddington',style:'Asisten coach di MPL ID S17',pay:2800,b:2.3,prio:[1,4,3,2,0]},
+{n:'Coach Jacklee',style:'Asisten coach di MPL ID S17',pay:1700,b:1.2,prio:[4,0,2,1,3]},
+{n:'Coach Raiden',style:'Asisten coach di MPL ID S17',pay:2200,b:1.7,prio:[2,0,1,3,4]}
+);
+  COACH.push(
+{n:'Coach Styx',style:'Asisten coach di MPL ID S17',pay:1800,b:1.3,prio:[1,2,0,4,3]},
+{n:'Coach Erpang',style:'Asisten coach di MPL ID S17',pay:1600,b:1.1,prio:[3,1,4,0,2]},
+{n:'Coach Paddington',style:'Asisten coach di MPL ID S17',pay:2800,b:2.3,prio:[1,4,3,2,0]},
+{n:'Coach Jacklee',style:'Asisten coach di MPL ID S17',pay:1700,b:1.2,prio:[4,0,2,1,3]},
+{n:'Coach Raiden',style:'Asisten coach di MPL ID S17',pay:2200,b:1.7,prio:[2,0,1,3,4]}
+);
+  COACH.push(
+{n:'Coach Badgalseph',style:'🇹🇷 Coach Aurora Türkiye (M7)',pay:3800,b:3.2,prio:[1,2,4,0,3]},
+{n:'Coach Jed',style:'🌍 Coach Axe, tim MENA (M7)',pay:2300,b:1.8,prio:[3,0,1,4,2]}
+);
+  COACH.push(
+{n:'Coach Zeys',style:'Mantan coach · terakhir di MPL ID: EVOS Legends, S10',pay:4600,b:4,prio:[1,2,3,0,4]},
+{n:'Coach Age',style:'Mantan coach · terakhir ditemukan: EVOS Glory, MPL ID S14',pay:3400,b:2.9,prio:[2,4,0,1,3]},
+{n:'Coach Bangduk',style:'Mantan coach · terakhir ditemukan: RRQ Hoshi, MPL ID S11',pay:2100,b:1.6,prio:[4,3,1,0,2]}
+);
 const usd=v=>'$'+Math.round(v).toLocaleString('en-US');
 const tm=n=>{for(const L of Object.values(G.L))if(L[n])return L[n]};
 const power=n=>str(tm(n))+(n===G.me?(G.coach!=null?COACH[G.coach].b:0)+trBonus():0);
