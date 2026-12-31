@@ -80,6 +80,18 @@ main{padding-bottom:110px}.toast{bottom:calc(92px + env(safe-area-inset-bottom,0
   .teams button { font-size: 18px; gap: 12px; padding: 12px; }
   .teams .badge { width: 62%; }
 }
+  @media (orientation: landscape) {
+  main { max-width: 1100px; margin: 0 auto;
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right)); }
+  .teams { grid-template-columns: repeat(5, 1fr); }
+  .cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  h1 { font-size: 20px; }
+  .fab { left: auto !important; right: 12px; transform: none !important; }
+  .fab small { display: none !important; }
+}
 </style></head><body><main id="app"></main>
 <script>
 // ===== DATA =====
@@ -954,6 +966,24 @@ lapis.onclick = e => { if(e.target === lapis || e.target.tagName === 'BUTTON') t
 document.body.append(tanya, lapis);
 let sudah = false; try{sudah = localStorage.getItem('panduan')}catch(e){}
 if(!sudah) buka();
+})();
+</script>
+<script>
+(function(){
+const b = document.createElement('button');
+b.textContent = '⟳';
+b.setAttribute('aria-label','Putar layar');
+b.style.cssText = 'position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:58px;z-index:15;width:40px;height:40px;margin:0;padding:0;border-radius:50%;font-size:22px';
+b.onclick = async () => {
+  try {
+    if (document.fullscreenElement) { await document.exitFullscreen(); return; }
+    await document.documentElement.requestFullscreen();
+    await screen.orientation.lock('landscape');
+  } catch (e) {
+    alert('Browser ini tidak bisa memutar otomatis. Aktifkan rotasi otomatis lalu miringkan HP.');
+  }
+};
+document.body.append(b);
 })();
 </script>
 </body></html>
